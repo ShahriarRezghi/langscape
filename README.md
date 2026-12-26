@@ -32,7 +32,7 @@ You need a running model server.
 
 Then download the extension from the [releases page](../../releases), or run `./build.sh` to package it yourself.
 
-- **Firefox** (140 or newer): download the `.xpi`. The extension is not signed, so first set `xpinstall.signatures.required` to `false` in `about:config`. Regular Firefox ignores this setting; use Developer Edition or ESR. Then open `about:addons`, choose *Install Add-on From File* in the gear menu, and pick the file.
+- **Firefox** (142 or newer): download the `.xpi`. The extension is not signed, so first set `xpinstall.signatures.required` to `false` in `about:config`. Regular Firefox ignores this setting; use Developer Edition or ESR. Then open `about:addons`, choose *Install Add-on From File* in the gear menu, and pick the file.
 - **Chrome, Chromium** (126 or newer): download the `.zip` and unpack it. Open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked* and pick the unpacked folder.
 
 Click the extension's icon, open the *Server* tab, check the address and API key of your server, and press *Save & Test*.

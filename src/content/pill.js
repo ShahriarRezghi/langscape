@@ -44,43 +44,48 @@ const PILL_CSS = `
     }
     [hidden], .pill:not([data-state=progress]) button { display: none; }`;
 
-const PILL_HTML = `
-    <div class="summer">
-        <div class="pill" data-state="hidden">
-            <span class="scene"><span class="sun"></span><span class="hill"></span><span class="ground"></span></span>
-            <span class="message"></span>
-            <button class="ignore">Ignore site</button>
-            <button class="stop">Stop</button>
-        </div>
-        <div class="tip" dir="auto" hidden></div>
-    </div>`;
-
 function createPill({ isQuiet, onStop, onIgnoreSite }) {
     const host = document.createElement('div');
     host.translate = false;
     const root = host.attachShadow({ mode: 'closed' });
-    root.innerHTML = PILL_HTML;
     const sheet = new CSSStyleSheet(); // a <style> would be subject to the page's security policy
     sheet.replaceSync(PILL_CSS);
     root.adoptedStyleSheets = [sheet];
-    const find = (selector) => root.querySelector(selector);
-    find('.stop').onclick = onStop;
-    find('.ignore').onclick = onIgnoreSite;
+
+    const create = (tag, className, ...children) => {
+        const element = document.createElement(tag);
+        element.className = className;
+        element.append(...children);
+        return element;
+    };
+    const sun = create('span', 'sun');
+    const scene = create('span', 'scene', sun, create('span', 'hill'), create('span', 'ground'));
+    const label = create('span', 'message');
+    const ignoreButton = create('button', 'ignore', 'Ignore site');
+    const stopButton = create('button', 'stop', 'Stop');
+    const status = create('div', 'pill', scene, label, ignoreButton, stopButton);
+    const tip = create('div', 'tip');
+    const themed = create('div', 'summer', status, tip);
+    status.dataset.state = 'hidden';
+    tip.hidden = true;
+    tip.dir = 'auto';
+    ignoreButton.onclick = onIgnoreSite;
+    stopButton.onclick = onStop;
+    root.append(themed);
     let hideTimer;
 
     function show(state, message, percent) {
         if (isQuiet) return;
         if (!host.isConnected) document.documentElement.append(host);
         clearTimeout(hideTimer);
-        find('.pill').dataset.state = state;
-        find('.message').textContent = message;
-        find('.sun').style.transform = `translateY(${25 - percent / 4}px)`;
+        status.dataset.state = state;
+        label.textContent = message;
+        sun.style.transform = `translateY(${25 - percent / 4}px)`;
     }
 
     return {
         // A text next to the mouse, above it if there is no room below; '' hides it.
         tip(text, x = 0, y = 0) {
-            const tip = find('.tip');
             tip.hidden = !text;
             if (!text) return;
             if (!host.isConnected) document.documentElement.append(host);
@@ -91,16 +96,16 @@ function createPill({ isQuiet, onStop, onIgnoreSite }) {
             tip.style.top = `${y + 20 + height < innerHeight ? y + 20 : Math.max(8, y - height - 12)}px`;
         },
         setSeason(season) {
-            root.firstElementChild.className = season;
+            themed.className = season;
         },
         progress(percent, canIgnoreSite) {
             show('progress', `${percent}%`, percent);
-            find('.ignore').hidden = !canIgnoreSite;
+            ignoreButton.hidden = !canIgnoreSite;
         },
         // A message that hides itself after a few seconds.
         message(message, isError = false) {
             show(isError ? 'error' : 'done', message, isError ? 20 : 100);
-            hideTimer = setTimeout(() => { find('.pill').dataset.state = 'hidden'; }, isError ? 4000 : 2500);
+            hideTimer = setTimeout(() => { status.dataset.state = 'hidden'; }, isError ? 4000 : 2500);
         }
     };
 }
