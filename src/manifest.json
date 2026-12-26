@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Langscape",
+  "version": "0.1.0",
+  "description": "Translates web pages with a language model on your own Ollama or llama.cpp server.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "type": "module",
+    "scripts": ["background.js"],
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "translate": {
+      "suggested_key": { "default": "Alt+L" },
+      "description": "Translate the page, or switch between original and translation"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'"
+  },
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*"],
+  "optional_host_permissions": ["<all_urls>"],
+  "minimum_chrome_version": "126",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "langscape@extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["websiteContent"] }
+    }
+  }
+}

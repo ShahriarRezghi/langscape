@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Langscape</title>
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="seasons.css">
+  <script type="module" src="popup.js"></script>
+</head>
+
+<body>
+  <!-- Shapes used several times below. Their colors come from seasons.css. -->
+  <svg hidden>
+    <g id="tree">
+      <g class="leafy">
+        <path d="M-1.8 6h3.6v18h-3.6z" fill="var(--trunk)"></path>
+        <path d="M-6-5a8 8 0 1 0 6 13a7.5 7.5 0 1 0 7-12.5a9 9 0 0 0-13-.5z" fill="var(--crown)"></path>
+        <path d="M-4-7h0M6 0h0M-8 3h0M2-1h0" stroke="var(--shine)" stroke-width="4" stroke-linecap="round"></path>
+      </g>
+      <g class="fir">
+        <path d="M0-12L7 7H4L9 24H-9L-4 7H-7z" fill="var(--crown)"></path>
+        <path d="M0-12L3.2-3.5Q0-1.5-3.2-3.5z" fill="var(--shine)"></path>
+      </g>
+    </g>
+    <g id="tulip">
+      <path d="M0 3v14M0 11q4-1 5-6" fill="none" stroke="var(--stem)" stroke-width="1.6"></path>
+      <path d="M-4-4l2 2.5 2-3 2 3 2-2.5v5a4 4 0 0 1-8 0z" fill="var(--flower)"></path>
+    </g>
+    <g id="sunflower">
+      <path d="M0 0v20M0 12q6-1 7-6" fill="none" stroke="var(--stem)" stroke-width="2"></path>
+      <circle r="7" fill="none" stroke="var(--flower)" stroke-width="6" stroke-dasharray="4.2 1.3"></circle>
+      <circle r="4" fill="var(--trunk)"></circle>
+    </g>
+    <g id="pumpkin">
+      <path d="M0-6q0-4 3-5" fill="none" stroke="var(--trunk)" stroke-width="2"></path>
+      <ellipse rx="9" ry="6.5" fill="var(--flower)"></ellipse>
+      <path d="M-3-6q-4 6 0 12M3-6q4 6 0 12" fill="none" stroke="var(--crown1)" stroke-width="1.2"></path>
+    </g>
+    <path id="leaf" d="M0-4C3-2 3 2 0 4C-3 2-3-2 0-4z"></path>
+  </svg>
+
+  <main id="page">
+    <div class="sky">
+      <svg id="stars" viewBox="0 0 340 300"></svg>
+      <svg class="clouds" viewBox="0 0 340 300">
+        <path d="M18 130h54a10 10 0 0 0-3-19 15 15 0 0 0-28-5 12 12 0 0 0-19 8 8 8 0 0 0-4 16zM218 154h43a8 8 0 0 0-2-15 12 12 0 0 0-22-4 10 10 0 0 0-15 6 6 6 0 0 0-4 13zM-8 204h38a7 7 0 0 0-2-13 11 11 0 0 0-20-4 9 9 0 0 0-13 6z"></path>
+        <path class="birds" d="M196 116q4-3 7 3q3-6 7-3M220 106q3-2 5 2q2-4 5-2M92 166q3-2 5 3q2-5 5-3"></path>
+      </svg>
+      <svg class="aurora" viewBox="0 0 340 300">
+        <path d="M-10 176C60 120 110 190 180 142S300 118 352 158" stroke-width="26"></path>
+        <path d="M-10 206C70 156 130 214 200 168S310 150 352 186" stroke-width="16"></path>
+      </svg>
+      <div class="falling"></div>
+    </div>
+
+    <div id="sun">
+      <b id="sunLabel"></b>
+      <button id="sunBtn"></button>
+      <button id="toggleBtn" class="link">Show original</button>
+      <button id="embeddedBtn" class="link" hidden>Translate embedded parts</button>
+    </div>
+
+    <svg class="land" viewBox="0 0 340 250">
+      <path d="M0 40C50 6 96 30 150 84S270 60 340 14V250H0z" fill="var(--hill1)"></path>
+      <use href="#tree" transform="translate(22 62) scale(0.8)" class="crown1"></use>
+      <use href="#tree" transform="translate(306 70) scale(0.8)" class="crown2"></use>
+      <use href="#tree" transform="translate(324 60) scale(0.7)" class="crown3"></use>
+      <path d="M0 92C60 70 110 96 170 118S290 104 340 66V250H0z" fill="var(--hill2)"></path>
+      <use href="#tree" transform="translate(40 112) scale(1.3)" class="crown2"></use>
+      <use href="#tree" transform="translate(66 124)" class="crown1"></use>
+      <use href="#tree" transform="translate(314 104) scale(1.2)" class="crown3"></use>
+
+      <g class="smoke">
+        <circle cx="267" cy="92" r="4"></circle>
+        <circle cx="271" cy="82" r="5.5"></circle>
+        <circle cx="268" cy="69" r="7"></circle>
+      </g>
+      <path d="M264 98h6v22h-6z" fill="var(--chimney)"></path>
+      <path d="M244 118h30v30h-30z" fill="var(--wall)"></path>
+      <path d="M240 119L259 103.6L278 119z" fill="var(--roof)"></path>
+      <path d="M255 124h8v8h-8z" fill="var(--window)"></path>
+
+      <g class="only-spring">
+        <g style="--flower: var(--flower1)">
+          <use href="#tulip" x="10" y="132"></use><use href="#tulip" x="97" y="122"></use>
+          <use href="#tulip" x="164" y="129"></use><use href="#tulip" x="303" y="129"></use>
+        </g>
+        <g style="--flower: var(--flower2)">
+          <use href="#tulip" x="24" y="128"></use><use href="#tulip" x="111" y="123"></use>
+          <use href="#tulip" x="206" y="135"></use><use href="#tulip" x="330" y="121"></use>
+        </g>
+        <g style="--flower: var(--flower3)">
+          <use href="#tulip" x="84" y="122"></use><use href="#tulip" x="150" y="127"></use>
+          <use href="#tulip" x="220" y="136"></use><use href="#tulip" x="290" y="132"></use>
+        </g>
+      </g>
+      <g class="only-summer">
+        <use href="#sunflower" x="12" y="127"></use><use href="#sunflower" x="207" y="131"></use>
+        <use href="#sunflower" transform="translate(28 126) scale(0.8)"></use>
+        <use href="#sunflower" transform="translate(88 120) scale(0.85)"></use>
+        <use href="#sunflower" transform="translate(104 117) scale(1.1)"></use>
+        <use href="#sunflower" transform="translate(121 123) scale(0.8)"></use>
+        <use href="#sunflower" transform="translate(160 126) scale(0.9)"></use>
+        <use href="#sunflower" transform="translate(223 135) scale(0.8)"></use>
+        <use href="#sunflower" transform="translate(292 130) scale(0.85)"></use>
+        <use href="#sunflower" transform="translate(331 117) scale(0.95)"></use>
+        <path class="fireflies" d="M20 96h0M98 108h0M206 98h0M290 76h0M330 92h0"></path>
+        <path class="fireflies" d="M60 60h0M84 70h0M132 112h0M228 112h0M300 118h0"></path>
+      </g>
+      <g class="only-autumn">
+        <use href="#pumpkin" x="288" y="139"></use>
+        <use href="#pumpkin" transform="translate(303 137) scale(0.75)"></use>
+        <use href="#pumpkin" transform="translate(96 130) scale(0.8)"></use>
+      </g>
+      <g class="only-winter" transform="translate(112 134)">
+        <g fill="var(--snow)" stroke="var(--hill1)">
+          <circle cy="-6" r="10"></circle>
+          <circle cy="-21" r="7"></circle>
+        </g>
+        <path d="M-6.5-16.5q6.5 4 13 0M4-15l2.5 8" fill="none" stroke="var(--chimney)" stroke-width="3"></path>
+        <path d="M-7-28h14v2h-14zM-5-35h10v8h-10zM-3-22.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0M2-22.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0" fill="var(--crown1)"></path>
+        <path d="M0-20.5l6 1.2-6 1z" fill="var(--flower)"></path>
+      </g>
+
+      <path d="M0 146C70 122 130 136 190 144S300 146 340 128V250H0z" fill="var(--ground)"></path>
+      <g class="litter">
+        <use href="#leaf" transform="translate(18 152) rotate(80)" fill="var(--crown1)"></use>
+        <use href="#leaf" transform="translate(52 147) rotate(50)" fill="var(--crown2)"></use>
+        <use href="#leaf" transform="translate(88 142) rotate(110)" fill="var(--crown3)"></use>
+        <use href="#leaf" transform="translate(120 154) rotate(70)" fill="var(--crown1)"></use>
+        <use href="#leaf" transform="translate(160 146) rotate(95)" fill="var(--crown2)"></use>
+        <use href="#leaf" transform="translate(196 160) rotate(120)" fill="var(--crown3)"></use>
+        <use href="#leaf" transform="translate(232 155) rotate(75)" fill="var(--crown1)"></use>
+        <use href="#leaf" transform="translate(268 162) rotate(100)" fill="var(--crown2)"></use>
+        <use href="#leaf" transform="translate(310 149) rotate(60)" fill="var(--crown3)"></use>
+      </g>
+    </svg>
+
+    <header>
+      <span id="serverStatus" class="status">Checking…</span>
+      <button id="themeBtn" class="icon" title="Light or dark">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path></svg>
+      </button>
+    </header>
+    <label class="language">
+      into <span id="targetName"></span>
+      <svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"></path></svg>
+      <select id="targetLanguage" aria-label="Translate into"></select>
+    </label>
+    <div id="seasons">
+      <button value="auto" class="icon" title="Season by the calendar">
+        <svg viewBox="0 0 24 24"><path d="M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4M9 15l2 2 4-4"></path></svg>
+      </button>
+      <button value="spring" class="icon" title="Spring">
+        <svg viewBox="0 0 24 24"><path d="M12 9.5C8.5 6.5 9.5 3.5 12 3.5s3.5 3 0 6M14.4 11.2c.9-4.6 4-4.5 4.8-2.1s-1.3 4.3-4.8 2.1M13.5 14c4.6-.6 5.5 2.4 3.4 3.9s-4.6.1-3.4-3.9M10.5 14c1.2 4-1.3 5.4-3.4 3.9s-1.2-4.5 3.4-3.9M9.6 11.2c-3.5 2.2-5.6.3-4.8-2.1s3.9-2.5 4.8 2.1"></path></svg>
+      </button>
+      <button value="summer" class="icon" title="Summer">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg>
+      </button>
+      <button value="autumn" class="icon" title="Autumn">
+        <svg viewBox="0 0 24 24"><path d="M5 19L14.5 9.5M7.5 16.5C3 10 9 4 19.5 4.5C20 15 14 21 7.5 16.5z"></path></svg>
+      </button>
+      <button value="winter" class="icon" title="Winter">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"></path></svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- The sky behind the title of the other tabs. -->
+  <svg class="strip" viewBox="0 0 340 88">
+    <circle cx="252" cy="44" r="30" fill="var(--sun)"></circle>
+    <path d="M202 88C220 52 240 44 264 56S316 44 340 22V88z" fill="var(--hill1)"></path>
+    <path d="M214 88C240 62 290 70 340 46V88z" fill="var(--hill2)"></path>
+    <use href="#tree" transform="translate(318 48) scale(0.9)" class="crown1"></use>
+    <use href="#tree" transform="translate(298 56) scale(0.65)" class="crown2"></use>
+    <path d="M0 80C90 66 200 86 340 72V88H0z" fill="var(--ground)"></path>
+  </svg>
+
+  <main id="auto">
+    <h1>Auto-translate</h1>
+    <label class="row">
+      <span>
+        <b>Translate on its own</b>
+        <small>Foreign-language pages, as they load</small>
+      </span>
+      <input type="checkbox" id="autoTranslate">
+    </label>
+    <div id="neverLists" hidden>
+      <p id="thisSite" class="row">
+        <span id="thisHost"></span>
+        <button id="thisSiteBtn" class="link"></button>
+      </p>
+      <span class="label">Never these languages</span>
+      <div class="chips">
+        <span id="neverLanguages"></span>
+        <label class="chip add">+ Add<select id="addLanguage" aria-label="Add a language"></select></label>
+      </div>
+      <span class="label">Never these sites</span>
+      <div class="chips">
+        <span id="neverSites"></span>
+        <input id="addSite" class="chip add" placeholder="+ Add a site" spellcheck="false" aria-label="Add a site">
+      </div>
+    </div>
+    <label class="row">
+      <span>
+        <b>Original on hover</b>
+        <small>Rest the mouse on translated text</small>
+      </span>
+      <input type="checkbox" id="showOriginalOnHover">
+    </label>
+  </main>
+
+  <main id="server">
+    <h1>Server</h1>
+    <form id="serverForm" novalidate>
+      <label>
+        <span class="label">Server URL</span>
+        <input name="serverUrl" placeholder="http://localhost:11434" spellcheck="false">
+      </label>
+      <label>
+        <span class="label">API key</span>
+        <input name="apiKey" type="password" placeholder="Empty if the server has none" autocomplete="off">
+      </label>
+      <fieldset>
+        <legend class="label">Parallel requests</legend>
+        <div id="parallelRequests"></div>
+      </fieldset>
+      <div class="row">
+        <button class="primary">Save &amp; Test</button>
+        <div id="connection">
+          <b id="serverState"></b>
+          <label id="model">
+            <span id="serverMessage"></span>
+            <svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"></path></svg>
+            <select name="model" aria-label="Model"></select>
+          </label>
+        </div>
+      </div>
+    </form>
+    <div class="row">
+      <span><span id="cacheCount">…</span> translations kept</span>
+      <button id="clearCacheBtn" class="link">Clear</button>
+      <button id="resetBtn" class="link danger">Reset settings</button>
+    </div>
+  </main>
+
+  <nav>
+    <button value="page">
+      <svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM9 11h6M9 15h6"></path></svg>
+      Page
+    </button>
+    <button value="auto">
+      <svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.4 4.6M4.5 12a7.5 7.5 0 0 1 13.4-4.6M18.3 3.5v4.2h-4.2M5.7 20.5v-4.2h4.2"></path></svg>
+      Auto
+    </button>
+    <button value="server">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6" rx="1.5"></rect><rect x="4" y="13.5" width="16" height="6" rx="1.5"></rect><path d="M7.5 7.5h0M7.5 16.5h0"></path></svg>
+      Server
+    </button>
+  </nav>
+
+  <div id="toast" role="status"></div>
+</body>
+
+</html>

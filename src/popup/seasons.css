@@ -1,0 +1,165 @@
+/* The colors and the weather of each season, as light-dark(day, night). */
+
+[data-season=spring] {
+    --sky: light-dark(#ffdbe6, #28203f);
+    --on-sky: light-dark(#4b1a33, #fdeaf3);
+    --sun: light-dark(#ff8a63, #ffe3e6);
+    --on-sun: light-dark(#35100a, #33203f);
+    --ground: light-dark(#fffafa, #1a1529);
+    --text: light-dark(#4b1a33, #fdeaf3);
+    --text-dim: light-dark(#835468, #bfa3ba);
+    --field: light-dark(#fdeaf0, #2e2541);
+    --accent: light-dark(#b93a67, #ff9fc0);
+    --on-accent: light-dark(#fff, #3a1028);
+    --link: light-dark(#a92f5a, #ffb3cd);
+    --tabs: light-dark(#fce2ea, #261e38);
+    --tab: light-dark(#fff, #463759);
+
+    --hill1: light-dark(#86c79b, #3a6460);
+    --hill2: light-dark(#bfe3a6, #2b4c4d);
+    --crown1: light-dark(#f792b3, #a65b80);
+    --crown2: light-dark(#fbb3c9, #8f4d72);
+    --crown3: light-dark(#f47fa6, #b86a8d);
+    --shine: light-dark(#ffe3ec, #d592b0);
+    --trunk: light-dark(#7a4b46, #1a1529);
+    --stem: light-dark(#4d9a62, #2f5a50);
+    --flower1: light-dark(#e8447a, #b8557f);
+    --flower2: light-dark(#ffc23d, #c79a5a);
+    --flower3: light-dark(#b05fd0, #80549c);
+    --wall: light-dark(#fff, #443a5e);
+    --roof: light-dark(#c24a6c, #2a2140);
+    --chimney: light-dark(#a83c5b, #2a2140);
+    --falling: url(petals.svg);
+}
+
+[data-season=summer] {
+    --sky: light-dark(#8fd8f5, #10294d);
+    --on-sky: light-dark(#0b3550, #e9f4ff);
+    --sun: light-dark(#ffd02f, #fff0c2);
+    --on-sun: light-dark(#3a2a00, #10294d);
+    --ground: light-dark(#fffceb, #0b1c26);
+    --text: light-dark(#0b3550, #e9f4ff);
+    --text-dim: light-dark(#4b6b7c, #98b5c6);
+    --field: light-dark(#eef6ee, #17303c);
+    --accent: light-dark(#0c6e98, #ffd76a);
+    --on-accent: light-dark(#fff, #2b2000);
+    --link: light-dark(#0a648c, #ffdf8a);
+    --tabs: light-dark(#e3f1ee, #132833);
+    --tab: light-dark(#fff, #274656);
+
+    --hill1: light-dark(#37a06a, #205a52);
+    --hill2: light-dark(#8fcf57, #1a483f);
+    --crown1: light-dark(#1f7a4d, #123a37);
+    --crown2: light-dark(#2b8c56, #164440);
+    --crown3: light-dark(#17693f, #0f3330);
+    --shine: light-dark(#4fae6f, #1f5a50);
+    --trunk: light-dark(#6d4a2b, #0b1c26);
+    --stem: light-dark(#3f8a3a, #1f4d3d);
+    --flower: light-dark(#ffc41f, #a88a3c);
+    --wall: light-dark(#fff, #2c4668);
+    --roof: light-dark(#d2553a, #142a45);
+    --chimney: light-dark(#b9452c, #142a45);
+}
+
+[data-season=autumn] {
+    --sky: light-dark(#fbd79b, #2b1b2b);
+    --on-sky: light-dark(#47200f, #ffeeda);
+    --sun: light-dark(#ea5f33, #ffc98a);
+    --on-sun: light-dark(#2e0c03, #3a1c10);
+    --ground: light-dark(#fff8ec, #1d1217);
+    --text: light-dark(#47200f, #ffeeda);
+    --text-dim: light-dark(#7d5a45, #c4a592);
+    --field: light-dark(#fbeed7, #33222a);
+    --accent: light-dark(#a83f1c, #ffb46b);
+    --on-accent: light-dark(#fff, #331704);
+    --link: light-dark(#9c3a18, #ffc48a);
+    --tabs: light-dark(#f9e6c6, #2a1a20);
+    --tab: light-dark(#fff, #4d343a);
+
+    --hill1: light-dark(#c97a3d, #74432f);
+    --hill2: light-dark(#e6ab55, #573026);
+    --crown1: light-dark(#c2452a, #8a3a2a);
+    --crown2: light-dark(#d9932a, #94652c);
+    --crown3: light-dark(#e07b28, #a35a2c);
+    --shine: light-dark(#f0a24a, #b97a40);
+    --trunk: light-dark(#5f3a26, #1d1217);
+    --flower: light-dark(#e8702a, #b85a2a);
+    --wall: light-dark(#f7e6cf, #4a3038);
+    --roof: light-dark(#7a3326, #2a181e);
+    --chimney: light-dark(#6a2b20, #2a181e);
+    --smoke: light-dark(#fff3df, #a08490);
+    --falling: url(leaves.svg);
+}
+
+[data-season=winter] {
+    --sky: light-dark(#b5dbea, #122539);
+    --on-sky: light-dark(#12344a, #e8f3fa);
+    --sun: light-dark(#f4683c, #e9f0f6);
+    --on-sun: light-dark(#2c0d04, #15293d);
+    --ground: light-dark(#fff, #0f1d2b);
+    --text: light-dark(#12344a, #e8f3fa);
+    --text-dim: light-dark(#50707f, #9ab4c6);
+    --field: light-dark(#e9f3f8, #1c3044);
+    --accent: light-dark(#1f6480, #a5d3ee);
+    --on-accent: light-dark(#fff, #0f1d2b);
+    --link: light-dark(#1a6687, #a5d3ee);
+    --tabs: light-dark(#e3eff5, #182a3c);
+    --tab: light-dark(#fff, #2b455d);
+
+    --hill1: light-dark(#7fa9c3, #36536d);
+    --hill2: light-dark(#cfe3ee, #25405a);
+    --crown1: light-dark(#2b5a68, #0c1926);
+    --crown2: var(--crown1);
+    --crown3: var(--crown1);
+    --shine: light-dark(#fff, #7d9bb3);
+    --snow: light-dark(#fff, #a9c2d4);
+    --flower: #f08a3c;
+    --wall: light-dark(#a8483a, #5a3238);
+    --roof: light-dark(#fff, #8fadc4);
+    --chimney: light-dark(#8a392d, #6b3532);
+    --smoke: light-dark(#f3fafd, #8ea6b8);
+    --falling: url(snow.svg);
+    --leafy: none;
+    --fir: inline;
+}
+
+/* What only some seasons have */
+.leafy { display: var(--leafy, inline); }
+.fir { display: var(--fir, none); }
+.crown1 { --crown: var(--crown1); }
+.crown2 { --crown: var(--crown2); }
+.crown3 { --crown: var(--crown3); }
+[data-season]:not([data-season=spring]) .only-spring,
+[data-season]:not([data-season=summer]) :is(.only-summer, .clouds),
+[data-season]:not([data-season=autumn]) .only-autumn,
+[data-season]:not([data-season=winter]) :is(.only-winter, .aurora),
+:is([data-season=spring], [data-season=summer]) .smoke,
+:is([data-season=summer], [data-season=winter]) .litter { display: none; }
+
+#stars { fill: light-dark(transparent, #fff); stroke: none; }
+#stars circle { animation: twinkle 3s ease-in-out infinite; }
+.clouds { fill: light-dark(#fff, transparent); stroke: none; animation: drift 14s ease-in-out infinite alternate; }
+.birds { fill: none; stroke: light-dark(var(--on-sky), transparent); stroke-width: 1.8; }
+.aurora { stroke: light-dark(transparent, #4fd6a8); animation: glow 6s ease-in-out infinite alternate; }
+.aurora path + path { stroke: light-dark(transparent, #6fb7ff); }
+.fireflies { stroke: light-dark(transparent, #ffe98a); stroke-width: 4.5; animation: glow 1.6s ease-in-out infinite alternate; }
+.fireflies + .fireflies { animation-delay: -1.6s; }
+.smoke { fill: var(--smoke); opacity: 0.6; }
+
+/* Two layers of petals, leaves or snow, near and far. Each moves down by exactly one
+   tile of its image, then starts over. They are elements of their own, and only their
+   transform changes, so that the graphics card moves them without drawing them again. */
+.falling { position: absolute; inset: 0 -12px; animation: drift 5s ease-in-out infinite alternate; }
+.falling::before, .falling::after {
+    --tile: 330px;
+    content: ""; position: absolute; inset: calc(-1 * var(--tile)) 0 0;
+    background: var(--falling) 0 0 / auto var(--tile);
+    animation: fall 17s linear infinite; will-change: transform;
+}
+.falling::after { --tile: 220px; animation-duration: 19s; }
+
+@keyframes fall { to { transform: translateY(var(--tile)); } }
+@keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+@keyframes twinkle { 0%, 55%, 100% { opacity: 1; } 75% { opacity: 0.1; } }
+@keyframes glow { from { opacity: 0.25; } to { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

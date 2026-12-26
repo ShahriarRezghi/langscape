@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="330">
+  <path transform="translate(12 24) rotate(55)" fill="#f792b3" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(207 52) rotate(-44)" fill="#fff" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(87 74) rotate(15)" fill="#fbb3c9" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(282 101) rotate(37)" fill="#f792b3" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(161 129) rotate(73)" fill="#fff" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(40 149) rotate(-80)" fill="#fbb3c9" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(236 180) rotate(-43)" fill="#f792b3" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(115 209) rotate(14)" fill="#fff" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(310 225) rotate(-27)" fill="#fbb3c9" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(190 249) rotate(-29)" fill="#f792b3" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(69 275) rotate(6)" fill="#fff" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+  <path transform="translate(264 307) rotate(-58)" fill="#fbb3c9" d="M0-5C4-4 5 1 0 5C-5 1-4-4 0-5z"/>
+</svg>
