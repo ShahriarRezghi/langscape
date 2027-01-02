@@ -12,7 +12,7 @@ const PILL_CSS = `
     .pill {
         all: initial; direction: ltr;
         position: fixed; right: 20px; bottom: 20px; z-index: 2147483647;
-        display: flex; align-items: center; gap: 14px; max-width: 460px; height: 56px; padding: 0 20px 0 6px;
+        display: flex; align-items: center; gap: 14px; max-width: min(460px, 100vw - 40px); height: 56px; padding: 0 20px 0 6px;
         box-sizing: border-box;
         font: 600 15px/1.3 system-ui, sans-serif; color: #fff; background: var(--pill);
         border-radius: 28px; box-shadow: 0 6px 20px #0004;
@@ -37,7 +37,7 @@ const PILL_CSS = `
     button:hover { text-decoration: underline; }
 
     .tip {
-        all: initial; position: fixed; z-index: 2147483647; max-width: 420px; padding: 10px 14px; box-sizing: border-box;
+        all: initial; position: fixed; z-index: 2147483647; max-width: min(420px, 100vw - 16px); padding: 10px 14px; box-sizing: border-box;
         overflow-wrap: anywhere; pointer-events: none;
         font: 15px/1.45 system-ui, sans-serif; color: #fff; background: var(--pill);
         border-radius: 14px; box-shadow: 0 6px 20px #0004;

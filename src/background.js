@@ -77,9 +77,11 @@ async function setUp() {
     const registered = await chrome.scripting.getRegisteredContentScripts();
     if (registered.some((script) => script.id === id)) return;
 
-    await chrome.contextMenus.removeAll();
-    chrome.contextMenus.create({ id: 'translatePage', title: 'Translate Page', contexts: ['page', 'frame'] });
-    chrome.contextMenus.create({ id: 'translateSelection', title: 'Translate Selection', contexts: ['selection'] });
+    if (chrome.contextMenus) { // not in Firefox for Android
+        await chrome.contextMenus.removeAll();
+        chrome.contextMenus.create({ id: 'translatePage', title: 'Translate Page', contexts: ['page', 'frame'] });
+        chrome.contextMenus.create({ id: 'translateSelection', title: 'Translate Selection', contexts: ['selection'] });
+    }
     // For auto-translate. It only runs on sites the extension may access.
     await chrome.scripting.unregisterContentScripts();
     await chrome.scripting.registerContentScripts([{
@@ -101,8 +103,9 @@ chrome.permissions.onAdded.addListener(async () => {
     if (status?.isComplete && !status.isShowingOriginal) askTab(tab.id, 'showTranslation');
 });
 
-// The keyboard shortcut does what a click on the sun in the popup would do.
-chrome.commands.onCommand.addListener(async (command, tab) => {
+// The keyboard shortcut does what a click on the sun in the popup would do. Firefox for
+// Android has no shortcuts.
+chrome.commands?.onCommand.addListener(async (command, tab) => {
     const { targetLanguage } = await getSettings();
     const status = await askTab(tab.id, 'status');
     if (!isTranslated(status, targetLanguage)) askTab(tab.id, 'translatePage');
@@ -110,5 +113,5 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
 });
 
 // A selection is translated only in the page or embedded page it is in.
-chrome.contextMenus.onClicked.addListener(({ menuItemId, frameId }, tab) =>
+chrome.contextMenus?.onClicked.addListener(({ menuItemId, frameId }, tab) =>
     askTab(tab.id, menuItemId, menuItemId === 'translateSelection' ? frameId : undefined));

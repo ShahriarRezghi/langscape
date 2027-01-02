@@ -11,9 +11,10 @@ This plugin is inspired by [offline-browser-translate](https://github.com/Eldopr
 - Translates what is on screen first, and the rest as you scroll
 - Keeps links and formatting, and handles cookie popups and other embedded pages
 - Can translate foreign pages by itself, except for the languages and sites you choose
-- Shows the original when you rest the mouse on a translated text
+- Shows the original when you rest the mouse, or a finger, on a translated text
 - <kbd>Alt</kbd>+<kbd>L</kbd> translates the page, then switches between original and translation
 - Has a popup that follows the seasons
+- Works in Firefox for Android too
 
 Page text is only sent to the server you set. Translations are cached in your browser, and you can clear them at any time. Text from private windows is not kept. See the [privacy policy](PRIVACY.md).
 

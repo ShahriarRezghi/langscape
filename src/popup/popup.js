@@ -11,7 +11,23 @@ const root = document.documentElement;
 let settings = await getSettings();
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 const { protocol, hostname: host } = URL.parse(tab.url) ?? {}; // unknown on pages the extension may not access
-const { shortcut } = (await chrome.commands.getAll()).find(({ name }) => name === 'translate');
+const commands = await chrome.commands?.getAll() ?? []; // Firefox for Android has none
+const shortcut = commands.find(({ name }) => name === 'translate')?.shortcut ?? '';
+
+// Firefox for Android shows the popup as a page that fills the screen; Chrome opens a small
+// window there, as on the desktop. On a phone, scale the page to the width; on anything
+// wider it stays a column in the middle.
+const isFirefox = 'getBrowserInfo' in chrome.runtime;
+if (isFirefox && (await chrome.runtime.getPlatformInfo()).os === 'android') {
+    const fitScreen = () => {
+        const { clientWidth, clientHeight } = root;
+        const zoom = clientWidth < 500 ? clientWidth / 340 : 1;
+        document.body.style.zoom = zoom;
+        root.style.setProperty('--extra', `${Math.max(0, Math.floor(clientHeight / zoom) - 520)}px`);
+    };
+    window.onresize = fitScreen;
+    fitScreen();
+}
 
 async function save(changes) {
     settings = await saveSettings(changes);
@@ -144,7 +160,6 @@ async function renderAutoTranslate() {
 // tab. In Chrome closing it could cancel the request.
 function requestPermission(permission, saved) {
     const request = chrome.permissions.request(permission); // first, while this counts as a click
-    const isFirefox = 'getBrowserInfo' in chrome.runtime;
     Promise.all([chrome.permissions.contains(permission), saved]).then(async ([isGranted]) => {
         if (!isFirefox || isGranted) return;
         await chrome.storage.session.set({ popupTab: root.dataset.tab });

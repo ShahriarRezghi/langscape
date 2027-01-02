@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
   <title>Langscape</title>
   <link rel="stylesheet" href="layout.css">
   <link rel="stylesheet" href="seasons.css">
@@ -199,13 +200,13 @@
       <span class="label">Never these sites</span>
       <div class="chips">
         <span id="neverSites"></span>
-        <input id="addSite" class="chip add" placeholder="+ Add a site" spellcheck="false" aria-label="Add a site">
+        <input id="addSite" inputmode="url" class="chip add" placeholder="+ Add a site" spellcheck="false" aria-label="Add a site">
       </div>
     </div>
     <label class="row">
       <span>
         <b>Original on hover</b>
-        <small>Rest the mouse on translated text</small>
+        <small>Rest the mouse or a finger on translated text</small>
       </span>
       <input type="checkbox" id="showOriginalOnHover">
     </label>
@@ -216,7 +217,7 @@
     <form id="serverForm" novalidate>
       <label>
         <span class="label">Server URL</span>
-        <input name="serverUrl" placeholder="http://localhost:11434" spellcheck="false">
+        <input name="serverUrl" inputmode="url" placeholder="http://localhost:11434" spellcheck="false">
       </label>
       <label>
         <span class="label">API key</span>
