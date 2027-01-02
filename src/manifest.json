@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Langscape",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Translates web pages with a language model on your own Ollama or llama.cpp server.",
   "icons": {
     "16": "icons/icon-16.png",
